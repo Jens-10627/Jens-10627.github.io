@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dienstplan – Anleitung</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.svg">
+<style>
+  nav.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+  nav.inhalt a{background:var(--card);border-radius:20px;padding:6px 14px;text-decoration:none;font-size:15px}
+  .knopf{display:inline-block;background:var(--o);color:#fff !important;text-decoration:none;font-weight:600;
+         border-radius:10px;padding:10px 18px;margin:6px 8px 6px 0}
+  ol.schritte{padding-left:0;list-style:none;counter-reset:s}
+  ol.schritte>li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+  ol.schritte>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+         background:var(--o);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .hinweis{border-left:4px solid var(--o);background:var(--card);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0}
+  code,kbd{background:var(--card);border-radius:5px;padding:1px 6px;font-size:14px}
+  pre{background:var(--card);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+  td,th{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.25);vertical-align:top}
+  h2{border-top:1px solid rgba(128,128,128,.25);padding-top:24px}
+  details{background:var(--card);border-radius:10px;padding:10px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  .nurdruck{display:none}
+  @media print{
+    :root{--t:#1f2328;--g:#59636e;--bg:#fff;--card:#f3f4f6}
+    body{font-size:11pt}
+    main{max-width:none;padding:0}
+    nav.inhalt,.keindruck{display:none}
+    .nurdruck{display:block}
+    h2{border-top:none;padding-top:0;break-after:avoid}
+    h2.neueseite{break-before:page}
+    details{padding:6px 12px}details>*{display:block}
+    ol.schritte>li,.hinweis,table,details{break-inside:avoid}
+    a{color:var(--t);text-decoration:none}
+    .knopf{display:none}
+  }
+  @page{size:A4;margin:18mm 16mm}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="logo.svg" alt="">
+  <div>
+    <h1>Dienstplan – Anleitung</h1>
+    <p class="sub">Deinen Dienstplan aus profahr BIK automatisch im Kalender</p>
+  </div>
+</header>
+
+<p>Dienstplan holt deine Dienste aus <em>profahr BIK</em> und trägt sie in einen eigenen Kalender
+„Dienstplan“ ein. Das passiert automatisch in regelmäßigen Abständen. Wenn sich ein Dienst ändert,
+bekommst du eine Mitteilung. Auch die <strong>Diensthüllen</strong> aus der Jahresansicht werden
+eingetragen, sodass du schon Wochen im Voraus siehst, ob du Früh, Spät oder Nacht hast.</p>
+
+<div class="card">
+  <strong>Welche Version brauche ich?</strong>
+  <table>
+    <tr><th>Du hast</th><th>Dienstplan trägt ein in</th><th>Aufs Handy kommt es über</th></tr>
+    <tr><td><strong>Mac</strong> (ab macOS 13)</td><td>Apple-Kalender (iCloud)</td><td>iPhone: automatisch über iCloud</td></tr>
+    <tr><td><strong>Windows-PC</strong> (10 oder 11)</td><td>Google Kalender</td><td>Android und iPhone: über dein Google-Konto</td></tr>
+  </table>
+  Der Computer muss dafür nicht ständig laufen. Er ruft ab, sobald er an ist oder aus dem Ruhezustand aufwacht.
+</div>
+
+<nav class="inhalt keindruck">
+  <a href="#mac">Mac</a><a href="#windows">Windows</a><a href="#handy">Aufs Handy</a>
+  <a href="#kalender">Im Kalender</a><a href="#einstellungen">Einstellungen</a>
+  <a href="#probleme">Probleme</a><a href="#entfernen">Entfernen</a><a href="#datenschutz">Datenschutz</a>
+</nav>
+<p class="keindruck"><a href="#" onclick="window.print();return false">Anleitung als PDF speichern oder drucken</a></p>
+<p class="nurdruck">Aktuelle Fassung und Downloads: <strong>jens-10627.github.io/anleitung.html</strong></p>
+
+<!-- ============================================================ MAC -->
+<h2 id="mac" class="erste">Mac einrichten</h2>
+
+<p class="keindruck"><a class="knopf" href="https://github.com/Jens-10627/jens-10627.github.io/releases/latest/download/Dienstplan-mac.zip">Dienstplan für Mac herunterladen</a></p>
+
+<ol class="schritte">
+  <li><strong>Herunterladen und entpacken.</strong> Lade <code>Dienstplan-mac.zip</code> herunter und öffne die Datei per
+      Doppelklick. Zieh die <strong>Dienstplan</strong>-App in den Ordner <strong>Programme</strong>.</li>
+  <li><strong>Öffnen erlauben.</strong> Die App kommt nicht aus dem App Store, deshalb blockiert macOS sie beim ersten Start
+      („Dienstplan kann nicht geöffnet werden“). Klick dort auf <em>Fertig</em> und öffne dann
+      <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit</strong>. Unten steht ein Hinweis auf Dienstplan.
+      Klick dort auf <strong>Dennoch öffnen</strong> und bestätige mit deinem Mac-Passwort.
+      <details><summary>Alternative über das Terminal</summary>
+      <p>Öffne das Programm <em>Terminal</em> und füge diese Zeile ein:</p>
+      <pre>xattr -dr com.apple.quarantine /Applications/Dienstplan.app</pre>
+      <p>Danach startet die App ganz normal per Doppelklick.</p></details></li>
+  <li><strong>Anmelden.</strong> Oben in der Menüleiste erscheint ein Symbol, und die Einstellungen öffnen sich.
+      Trag deine <strong>Personalnummer</strong> und dein <strong>BIK-Kennwort</strong> ein und klick auf
+      <strong>Speichern und abrufen</strong>.</li>
+  <li><strong>Zugriff erlauben.</strong> macOS fragt nach dem Zugriff auf den <strong>Kalender</strong> und nach
+      <strong>Mitteilungen</strong>. Erlaube beides. Ohne Kalenderzugriff kann nichts eingetragen werden.</li>
+  <li><strong>Fertig.</strong> Nach etwa einer Minute steht im Apple-Kalender ein neuer Kalender
+      <strong>„Dienstplan“</strong> mit deinen Diensten.</li>
+</ol>
+
+<div class="card">
+  <strong>Das Symbol in der Menüleiste</strong>
+  <ul>
+    <li><strong>Bus mit Uhrzeit:</strong> dein nächster Dienst</li>
+    <li><strong>Mond:</strong> in den nächsten Tagen steht kein Dienst an</li>
+    <li><strong>Kreisende Pfeile:</strong> es wird gerade abgerufen</li>
+  </ul>
+  Ein Klick auf das Symbol zeigt die nächsten 14 Tage. Dort findest du auch <em>Jetzt abrufen</em>,
+  <em>Einstellungen …</em> und <em>Beenden</em>.
+</div>
+
+<div class="hinweis">Damit die App nach einem Neustart von selbst läuft, schalte in den Einstellungen
+<strong>Beim Anmelden starten</strong> ein.</div>
+
+<!-- ============================================================ WINDOWS -->
+<h2 id="windows" class="neueseite">Windows einrichten</h2>
+
+<p class="keindruck"><a class="knopf" href="https://github.com/Jens-10627/jens-10627.github.io/releases/latest/download/Dienstplan.exe">Dienstplan für Windows herunterladen</a></p>
+
+<p>Du brauchst ein <strong>Google-Konto</strong>, zum Beispiel dein Gmail-Konto. Dort legt Dienstplan einen eigenen
+Kalender an. Deine übrigen Kalender und Termine sieht die App nicht.</p>
+
+<ol class="schritte">
+  <li><strong>Herunterladen und starten.</strong> Lade <code>Dienstplan.exe</code> herunter und starte die Datei per
+      Doppelklick. Eine Installation ist nicht nötig. Die App kopiert sich selbst an die richtige Stelle und legt
+      Verknüpfungen im Startmenü und auf dem Desktop an.</li>
+  <li><strong>Windows-Warnung bestätigen.</strong> Erscheint „Der Computer wurde durch Windows geschützt“, klick auf
+      <strong>Weitere Informationen</strong> und dann auf <strong>Trotzdem ausführen</strong>. Die Warnung kommt,
+      weil die App nicht von einer großen Firma signiert ist.</li>
+  <li><strong>Willkommen bestätigen.</strong> Klick auf <em>OK</em>. Die Einstellungen öffnen sich.</li>
+  <li><strong>Anmelden.</strong> Trag deine <strong>Personalnummer</strong> und dein <strong>BIK-Kennwort</strong> ein und klick auf
+      <strong>Speichern und abrufen</strong>.</li>
+  <li><strong>Mit Google verbinden.</strong> Beim ersten Mal kommt ein Hinweis. Klick auf <em>OK</em>, dann öffnet sich der Browser mit der Google-Anmeldung.
+      <ul>
+        <li>Melde dich mit dem Google-Konto an, in dem der Kalender liegen soll.</li>
+        <li>Erscheint <em>„Google hat diese App nicht überprüft“</em>, klick auf <strong>Erweitert</strong> und dann auf
+            <strong>Zu Dienstplan wechseln (unsicher)</strong>. Die Meldung kommt, weil Dienstplan ein kleines privates
+            Projekt ist und keine geprüfte Firmen-App.</li>
+        <li>Klick auf <strong>Weiter</strong> bzw. <strong>Zulassen</strong>. Danach kannst du den Browser-Tab schließen.</li>
+      </ul></li>
+  <li><strong>Fertig.</strong> Dienstplan ruft jetzt ab. Nach etwa einer Minute steht in deinem Google Kalender der neue
+      Kalender <strong>„Dienstplan“</strong>.</li>
+</ol>
+
+<div class="card">
+  <strong>Das Symbol im Infobereich</strong> (unten rechts neben der Uhr)
+  <ul>
+    <li><strong>Bus:</strong> Wenn du mit der Maus darauf zeigst, siehst du deinen nächsten Dienst.</li>
+    <li><strong>Mond:</strong> In den nächsten Tagen steht kein Dienst an.</li>
+    <li><strong>Pfeile:</strong> Es wird gerade abgerufen.</li>
+  </ul>
+  Ein Klick öffnet das Fenster mit den nächsten 14 Tagen, <em>Jetzt abrufen</em> und <em>Einstellungen …</em>.
+  Wenn du das Fenster schließt, läuft Dienstplan im Infobereich weiter.
+</div>
+
+<div class="hinweis">Siehst du das Symbol nicht, klick auf den kleinen Pfeil <kbd>^</kbd> im Infobereich. Von dort kannst
+du das Symbol in die Leiste ziehen, damit es immer sichtbar ist.</div>
+
+<!-- ============================================================ HANDY -->
+<h2 id="handy">Dienste aufs Handy</h2>
+<ul>
+  <li><strong>iPhone mit Mac:</strong> Der Kalender „Dienstplan“ liegt in iCloud und erscheint automatisch in der
+      Kalender-App, wenn dasselbe Apple-Konto angemeldet ist. Ist er nicht zu sehen, öffne in der Kalender-App
+      unten <em>Kalender</em> und setz den Haken bei „Dienstplan“.</li>
+  <li><strong>Android mit Windows:</strong> Öffne Google Kalender, dann Menü (☰) → <em>Einstellungen</em> →
+      dein Konto. Prüfe, dass „Dienstplan“ eingeschaltet ist.</li>
+  <li><strong>iPhone mit Windows:</strong> Füge auf dem iPhone unter <em>Einstellungen → Apps → Kalender →
+      Accounts</em> dein Google-Konto mit „Kalender“ hinzu, falls es noch nicht eingerichtet ist.</li>
+</ul>
+
+<!-- ============================================================ KALENDER -->
+<h2 id="kalender" class="neueseite">Was im Kalender steht</h2>
+<table>
+  <tr><th>Eintrag</th><th>Bedeutung</th></tr>
+  <tr><td><strong>Dienst</strong>, z. B. <code>LF84241</code> mit Uhrzeit</td>
+      <td>Dein Dienst aus dem Wochenplan, mit Beginn und Ende. Weitere Angaben aus dem Portal stehen in der Notiz.</td></tr>
+  <tr><td><strong>Hülle</strong>, z. B. <code>Hülle BF2</code> 04:11–16:11</td>
+      <td>Das Zeitfenster aus der Jahresansicht (Anlage 2 BV 04/2023). Der genaue Dienst steht noch nicht fest,
+          liegt aber in diesem Fenster. Sobald der Dienst im Wochenplan steht, ersetzt er die Hülle.</td></tr>
+  <tr><td><strong>Hülle ZBV</strong> (ganztägig)</td><td>Zur besonderen Verwendung, ohne festes Zeitfenster.</td></tr>
+  <tr><td><strong>Frei</strong> (ganztägig)</td><td>Freier Tag (NF). Das kannst du in den Einstellungen abschalten.</td></tr>
+  <tr><td><strong>Urlaub, Seminar …</strong></td><td>Weitere Einträge aus dem Wochenplan, zum Beispiel <code>U</code> oder <code>SemTr</code>.</td></tr>
+</table>
+<details><summary>Alle Hüllen und ihre Zeiten</summary>
+<table>
+  <tr><th>Früh</th><th>Übergang</th><th>Spät</th></tr>
+  <tr><td>F1 02:30–14:30</td><td>Ü1 07:33–19:33</td><td>S1 12:36–00:36</td></tr>
+  <tr><td>F2 04:11–16:11</td><td>Ü2 09:14–21:14</td><td>S2 14:17–02:17</td></tr>
+  <tr><td>F3 05:52–16:52</td><td>Ü3 10:55–21:55</td><td>S3 15:58–02:58</td></tr>
+  <tr><td>ZBVF 02:30–16:52</td><td>ZBVÜ 07:33–21:55</td><td>ZBVS 12:36–02:58</td></tr>
+  <tr><th>Geteilt</th><th>Nacht</th><th>Sonder</th></tr>
+  <tr><td>G1 03:45–18:15</td><td>N1 17:39–04:39</td><td>SOF 02:30–19:33</td></tr>
+  <tr><td>G2 05:15–19:45</td><td>N2 19:20–06:50</td><td>SOÜ 07:33–00:36</td></tr>
+  <tr><td>ZBVG 03:45–19:45</td><td>N3 21:00–07:55</td><td>SOS 10:55–02:58</td></tr>
+</table>
+</details>
+<div class="hinweis">Trag bitte <strong>keine eigenen Termine</strong> in den Kalender „Dienstplan“ ein. Die App
+verwaltet ihn selbst und überschreibt Änderungen beim nächsten Abruf. Für eigene Termine nimmst du einfach
+einen anderen Kalender.</div>
+
+<!-- ============================================================ EINSTELLUNGEN -->
+<h2 id="einstellungen">Einstellungen</h2>
+<table>
+  <tr><th>Einstellung</th><th>Was sie macht</th></tr>
+  <tr><td>Personalnummer / Kennwort</td><td>Deine Zugangsdaten für profahr BIK. Wenn du dein BIK-Kennwort änderst, trag es
+      hier neu ein und klick auf <em>Speichern und abrufen</em>.</td></tr>
+  <tr><td>Automatisch abrufen</td><td>Von „jede Stunde“ bis „einmal täglich“, voreingestellt ist alle 6 Stunden.
+      Zusätzlich ruft die App beim Start und nach dem Aufwachen ab.</td></tr>
+  <tr><td>Diensthüllen eintragen</td><td>Trägt die Hüllen aus der Jahresansicht ein, für das laufende und das nächste Jahr.</td></tr>
+  <tr><td>Freie Tage (NF) eintragen</td><td>Zeigt freie Tage als ganztägigen Eintrag „Frei“.</td></tr>
+  <tr><td>Beim Anmelden starten</td><td>Die App startet nach jedem Neustart von selbst. Diese Einstellung sollte an bleiben.</td></tr>
+  <tr><td>Google neu verbinden <em>(Windows)</em></td><td>Falls die Verbindung zu Google abgelaufen ist oder du ein anderes Google-Konto nehmen willst.</td></tr>
+  <tr><td>ntfy-Thema</td><td>Optional für Push-Nachrichten über die App ntfy. Das Feld kannst du leer lassen.</td></tr>
+  <tr><td>Protokoll öffnen</td><td>Zeigt, was bei den Abrufen passiert ist. Das ist hilfreich, wenn etwas nicht klappt.</td></tr>
+</table>
+
+<!-- ============================================================ PROBLEME -->
+<h2 id="probleme" class="neueseite">Wenn etwas nicht klappt</h2>
+<details open><summary>„Anmeldung fehlgeschlagen – Personalnummer und Kennwort prüfen“</summary>
+  <p>Melde dich zur Probe im Browser unter <strong>bik.berlintransport.de:8443</strong> an. Klappt das, trag das
+  Kennwort in den Einstellungen noch einmal ein. Achte dabei auf Groß- und Kleinschreibung.</p></details>
+<details open><summary>Es kommen keine Dienste im Kalender an</summary>
+  <ul>
+    <li><strong>Mac:</strong> Öffne <em>Systemeinstellungen → Datenschutz &amp; Sicherheit → Kalender</em> und prüfe, ob
+        Dienstplan dort Vollzugriff hat. Prüfe außerdem in der Kalender-App, dass „Dienstplan“ angehakt ist.</li>
+    <li><strong>Windows:</strong> Prüfe in Google Kalender (im Browser unter calendar.google.com), ob der Kalender
+        „Dienstplan“ eingeschaltet ist.</li>
+    <li>Klick auf <em>Jetzt abrufen</em> und schau, was unter dem Knopf bzw. im Protokoll steht.</li>
+  </ul></details>
+<details open><summary>„Die Verbindung zu Google ist abgelaufen“ <em>(Windows)</em></summary>
+  <p>Klick in den Einstellungen auf <strong>Google neu verbinden …</strong> und melde dich noch einmal an.</p></details>
+<details open><summary>Der Abruf klappt nicht, obwohl alles stimmt</summary>
+  <p>Wahrscheinlich ist das Portal gerade nicht erreichbar oder wird gewartet. Die App versucht es beim nächsten
+  Intervall von selbst wieder. Hält der Fehler länger an, schick mir das Protokoll (siehe unten).</p></details>
+<details open><summary>Das Programmsymbol ist verschwunden</summary>
+  <p>Starte Dienstplan einfach neu. Auf dem Mac geht das über <em>Programme</em>, unter Windows über das Startmenü oder
+  die Verknüpfung auf dem Desktop.</p></details>
+<div class="card"><strong>Hilfe</strong><br>
+  Schreib eine Mail an <a href="mailto:jens.10627@gmail.com">jens.10627@gmail.com</a> und häng den Text aus
+  <em>Protokoll öffnen</em> an. Dein Kennwort steht nicht im Protokoll.</div>
+
+<!-- ============================================================ ENTFERNEN -->
+<h2 id="entfernen">Updates und Entfernen</h2>
+<p><strong>Update:</strong> Lade die neue Version von dieser Seite herunter.</p>
+<ul>
+  <li><strong>Mac:</strong> Beende die alte App über das Symbol und dann <em>Beenden</em>. Ersetze sie im Ordner
+      <em>Programme</em> durch die neue App und erlaube das Öffnen wie bei der Einrichtung (Schritt 2).</li>
+  <li><strong>Windows:</strong> Starte einfach die neue <code>Dienstplan.exe</code>. Sie ersetzt die alte Version.</li>
+</ul>
+<p>Deine Einstellungen bleiben bei beiden Versionen erhalten.</p>
+<p><strong>Entfernen:</strong></p>
+<ul>
+  <li><strong>Mac:</strong> Klick auf das Symbol und dann auf <em>Beenden</em>. Zieh die App aus <em>Programme</em> in den Papierkorb.
+      Das gespeicherte Kennwort kannst du in der <em>Schlüsselbundverwaltung</em> unter „Dienstplan BIK“ löschen.</li>
+  <li><strong>Windows:</strong> Öffne die Einstellungen und klick auf <strong>Deinstallieren …</strong>. Die App entfernt sich
+      dann selbst und löscht die gespeicherten Zugangsdaten.</li>
+</ul>
+<p>Der Kalender „Dienstplan“ bleibt in beiden Fällen erhalten. Du kannst ihn in der Kalender-App bzw. in Google Kalender selbst löschen.</p>
+
+<!-- ============================================================ DATENSCHUTZ -->
+<h2 id="datenschutz">Datenschutz in Kürze</h2>
+<ul>
+  <li>Dienstplan läuft <strong>nur auf deinem eigenen Computer</strong>. Es gibt keinen Server, und es werden keine Daten an mich oder Dritte geschickt.</li>
+  <li>Dein BIK-Kennwort liegt verschlüsselt im <strong>Schlüsselbund</strong> (Mac) bzw. in der
+      <strong>Windows-Anmeldeinformationsverwaltung</strong>.</li>
+  <li>Unter Windows kann die App in deinem Google-Konto <strong>nur den eigenen Kalender „Dienstplan“</strong>
+      sehen und ändern, sonst nichts.</li>
+  <li>Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</li>
+</ul>
+
+<footer>
+  Ein privates Projekt, keine offizielle Anwendung von Berlin Transport oder profahr.<br>
+  Kontakt: <a href="mailto:jens.10627@gmail.com">jens.10627@gmail.com</a> ·
+  <a href="index.html">Startseite</a> · <a href="datenschutz.html">Datenschutzerklärung</a>
+</footer>
+</main>
+<script>addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true))</script>
+</body>
+</html>
