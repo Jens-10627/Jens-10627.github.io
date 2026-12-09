@@ -21,6 +21,7 @@
   table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
   td,th{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.25);vertical-align:top}
   h2{border-top:1px solid rgba(128,128,128,.25);padding-top:24px}
+  h3{font-size:17px;margin-top:22px}
   details{background:var(--card);border-radius:10px;padding:10px 16px;margin:8px 0}
   summary{cursor:pointer;font-weight:600}
   .nurdruck{display:none}
@@ -33,7 +34,7 @@
     h2{border-top:none;padding-top:0;break-after:avoid}
     h2.neueseite{break-before:page}
     details{padding:6px 12px}details>*{display:block}
-    ol.schritte>li,.hinweis,table,details{break-inside:avoid}
+    .hinweis,tr,summary{break-inside:avoid}summary{break-after:avoid}
     a{color:var(--t);text-decoration:none}
     .knopf{display:none}
   }
@@ -67,8 +68,8 @@ eingetragen, sodass du schon Wochen im Voraus siehst, ob du Früh, Spät oder Na
 
 <nav class="inhalt keindruck">
   <a href="#mac">Mac</a><a href="#windows">Windows</a><a href="#handy">Aufs Handy</a>
-  <a href="#kalender">Im Kalender</a><a href="#einstellungen">Einstellungen</a>
-  <a href="#probleme">Probleme</a><a href="#entfernen">Entfernen</a><a href="#datenschutz">Datenschutz</a>
+  <a href="#ntfy">Push mit ntfy</a><a href="#kalender">Im Kalender</a><a href="#einstellungen">Einstellungen</a>
+  <a href="#probleme">Probleme</a><a href="#entfernen">Entfernen</a><a href="#datenschutz">Zugangsdaten &amp; Datenschutz</a>
 </nav>
 <p class="keindruck"><a href="#" onclick="window.print();return false">Anleitung als PDF speichern oder drucken</a></p>
 <p class="nurdruck">Aktuelle Fassung und Downloads: <strong>jens-10627.github.io/anleitung.html</strong></p>
@@ -91,7 +92,8 @@ eingetragen, sodass du schon Wochen im Voraus siehst, ob du Früh, Spät oder Na
       <p>Danach startet die App ganz normal per Doppelklick.</p></details></li>
   <li><strong>Anmelden.</strong> Oben in der Menüleiste erscheint ein Symbol, und die Einstellungen öffnen sich.
       Trag deine <strong>Personalnummer</strong> und dein <strong>BIK-Kennwort</strong> ein und klick auf
-      <strong>Speichern und abrufen</strong>.</li>
+      <strong>Speichern und abrufen</strong>. Das Kennwort landet verschlüsselt im <strong>Schlüsselbund</strong>
+      deines Macs und nirgendwo sonst (siehe <a href="#datenschutz">Zugangsdaten</a>).</li>
   <li><strong>Zugriff erlauben.</strong> macOS fragt nach dem Zugriff auf den <strong>Kalender</strong> und nach
       <strong>Mitteilungen</strong>. Erlaube beides. Ohne Kalenderzugriff kann nichts eingetragen werden.</li>
   <li><strong>Fertig.</strong> Nach etwa einer Minute steht im Apple-Kalender ein neuer Kalender
@@ -129,7 +131,8 @@ Kalender an. Deine übrigen Kalender und Termine sieht die App nicht.</p>
       weil die App nicht von einer großen Firma signiert ist.</li>
   <li><strong>Willkommen bestätigen.</strong> Klick auf <em>OK</em>. Die Einstellungen öffnen sich.</li>
   <li><strong>Anmelden.</strong> Trag deine <strong>Personalnummer</strong> und dein <strong>BIK-Kennwort</strong> ein und klick auf
-      <strong>Speichern und abrufen</strong>.</li>
+      <strong>Speichern und abrufen</strong>. Das Kennwort landet verschlüsselt in der
+      <strong>Windows-Anmeldeinformationsverwaltung</strong> und nirgendwo sonst (siehe <a href="#datenschutz">Zugangsdaten</a>).</li>
   <li><strong>Mit Google verbinden.</strong> Beim ersten Mal kommt ein Hinweis. Klick auf <em>OK</em>, dann öffnet sich der Browser mit der Google-Anmeldung.
       <ul>
         <li>Melde dich mit dem Google-Konto an, in dem der Kalender liegen soll.</li>
@@ -168,8 +171,62 @@ du das Symbol in die Leiste ziehen, damit es immer sichtbar ist.</div>
       Accounts</em> dein Google-Konto mit „Kalender“ hinzu, falls es noch nicht eingerichtet ist.</li>
 </ul>
 
+<!-- ============================================================ NTFY -->
+<h2 id="ntfy" class="neueseite">Push-Nachrichten aufs Handy mit ntfy <span style="font-weight:400;color:var(--g)">(optional)</span></h2>
+
+<p>Ändert sich ein Dienst, zeigt Dienstplan eine Mitteilung auf dem <strong>Computer</strong>. Wenn du diese Nachricht
+auch <strong>unterwegs auf dem Handy</strong> haben willst, kannst du zusätzlich <strong>ntfy</strong> einrichten.
+Das ist ein kostenloser Benachrichtigungsdienst. Er funktioniert auf Android und iPhone, du brauchst kein Konto
+und keine Anmeldung.</p>
+
+<div class="card">
+  <strong>So funktioniert es</strong>
+  <ul>
+    <li>Du denkst dir ein <strong>Thema</strong> aus. Das ist ein Name, so etwas wie ein privater Funkkanal.</li>
+    <li>Dienstplan schickt jede Dienständerung an dieses Thema beim Dienst <em>ntfy.sh</em>.</li>
+    <li>Die ntfy-App auf deinem Handy hat das Thema abonniert und zeigt die Nachricht sofort als Push-Mitteilung,
+        mit dem Titel „Dienstplan geändert“, einem Bus-Symbol und den geänderten Tagen.</li>
+  </ul>
+  Es kommen nur echte Änderungen, keine Nachrichten bei jedem Abruf.
+</div>
+
+<div class="hinweis"><strong>Wichtig:</strong> Jeder, der den Namen deines Themas kennt, kann die Nachrichten
+mitlesen, denn ntfy.sh hat keine Passwörter für Themen. Nimm deshalb einen <strong>langen, nicht erratbaren
+Namen</strong> und nichts wie „dienstplan“ oder deine Personalnummer.<br>
+Gut ist zum Beispiel: <code>dp-k7m2x9qa4wz8</code> (Buchstaben, Ziffern und Bindestriche, keine Leerzeichen und keine Umlaute).</div>
+
+<h3>Einrichten in 4 Schritten</h3>
+<ol class="schritte">
+  <li><strong>App installieren.</strong> Lade die kostenlose App <strong>ntfy</strong> aus dem Google Play Store
+      bzw. dem Apple App Store. Achte darauf, dass sie von „Philipp Heckel“ stammt.</li>
+  <li><strong>Thema ausdenken.</strong> Denk dir einen Namen wie oben beschrieben aus und schreib ihn dir auf.</li>
+  <li><strong>Thema auf dem Handy abonnieren.</strong> Tipp in der ntfy-App auf <strong>+</strong> (Thema abonnieren)
+      und gib genau diesen Namen ein. Der Server bleibt <em>ntfy.sh</em>, das ist die Voreinstellung. Erlaube der App
+      beim ersten Start, Mitteilungen zu senden.</li>
+  <li><strong>Thema in Dienstplan eintragen.</strong> Öffne die Einstellungen von Dienstplan und trag den Namen im Feld
+      <strong>ntfy-Thema</strong> ein. Unter Windows klickst du danach auf <strong>Speichern und abrufen</strong>,
+      auf dem Mac wird er sofort übernommen.</li>
+</ol>
+
+<details><summary>Testen, ob es ankommt</summary>
+  <p>Öffne im Browser <strong>ntfy.sh/app</strong>, abonniere dort dasselbe Thema und schick über das Eingabefeld
+  eine Testnachricht. Kommt sie auf dem Handy an, ist alles richtig eingerichtet. In der Android-App geht das auch
+  direkt im Menü des Themas über <em>Testbenachrichtigung senden</em>.</p>
+  <p>Dienstplan selbst meldet sich erst bei der nächsten echten Dienständerung.</p>
+</details>
+<details><summary>Keine Nachricht auf dem Handy?</summary>
+  <ul>
+    <li>Ist der Name in Dienstplan und in der ntfy-App <strong>exakt gleich</strong>? Achte auf Groß- und Kleinschreibung.</li>
+    <li>Darf die ntfy-App Mitteilungen senden? Das stellst du in den Handy-Einstellungen unter Mitteilungen bzw. Benachrichtigungen ein.</li>
+    <li>Android: Nimm ntfy in den Einstellungen von der <strong>Akku-Optimierung</strong> aus, sonst kommen Nachrichten oft verspätet.</li>
+  </ul>
+</details>
+<details><summary>ntfy wieder abschalten</summary>
+  <p>Leere in den Einstellungen von Dienstplan das Feld <strong>ntfy-Thema</strong> und lösche das Abo in der ntfy-App.</p>
+</details>
+
 <!-- ============================================================ KALENDER -->
-<h2 id="kalender" class="neueseite">Was im Kalender steht</h2>
+<h2 id="kalender">Was im Kalender steht</h2>
 <table>
   <tr><th>Eintrag</th><th>Bedeutung</th></tr>
   <tr><td><strong>Dienst</strong>, z. B. <code>LF84241</code> mit Uhrzeit</td>
@@ -210,7 +267,7 @@ einen anderen Kalender.</div>
   <tr><td>Freie Tage (NF) eintragen</td><td>Zeigt freie Tage als ganztägigen Eintrag „Frei“.</td></tr>
   <tr><td>Beim Anmelden starten</td><td>Die App startet nach jedem Neustart von selbst. Diese Einstellung sollte an bleiben.</td></tr>
   <tr><td>Google neu verbinden <em>(Windows)</em></td><td>Falls die Verbindung zu Google abgelaufen ist oder du ein anderes Google-Konto nehmen willst.</td></tr>
-  <tr><td>ntfy-Thema</td><td>Optional für Push-Nachrichten über die App ntfy. Das Feld kannst du leer lassen.</td></tr>
+  <tr><td>ntfy-Thema</td><td>Optional: Dienständerungen zusätzlich als Push-Nachricht aufs Handy, siehe <a href="#ntfy">ntfy</a>. Lässt du das Feld leer, ist die Funktion aus.</td></tr>
   <tr><td>Protokoll öffnen</td><td>Zeigt, was bei den Abrufen passiert ist. Das ist hilfreich, wenn etwas nicht klappt.</td></tr>
 </table>
 
@@ -258,13 +315,33 @@ einen anderen Kalender.</div>
 <p>Der Kalender „Dienstplan“ bleibt in beiden Fällen erhalten. Du kannst ihn in der Kalender-App bzw. in Google Kalender selbst löschen.</p>
 
 <!-- ============================================================ DATENSCHUTZ -->
-<h2 id="datenschutz">Datenschutz in Kürze</h2>
+<h2 id="datenschutz" class="neueseite">Zugangsdaten und Datenschutz</h2>
+
+<div class="card">
+  <strong>Wo deine Zugangsdaten liegen</strong>
+  <p style="margin:6px 0 10px">Dein BIK-Kennwort wird <strong>ausschließlich im Passwort-Tresor deines Betriebssystems</strong>
+  gespeichert. Es steht in keiner Datei, keiner Einstellung, keinem Protokoll und keiner Mitteilung.</p>
+  <table>
+    <tr><th></th><th>Tresor</th><th>Eintrag</th></tr>
+    <tr><td><strong>Mac</strong></td><td>Schlüsselbund (Programm <em>Schlüsselbundverwaltung</em> bzw. <em>Passwörter</em>)</td><td>„Dienstplan BIK“</td></tr>
+    <tr><td><strong>Windows</strong></td><td>Anmeldeinformationsverwaltung (Systemsteuerung → Windows-Anmeldeinformationen)</td><td>„Dienstplan BIK“</td></tr>
+  </table>
+  <ul>
+    <li>Der Tresor ist mit deiner Benutzeranmeldung am Computer verschlüsselt. Andere Benutzer des Computers kommen nicht heran.</li>
+    <li>Das Kennwort wird nur gelesen, um dich im Portal <em>profahr BIK</em> anzumelden, und geht an keine andere Stelle.</li>
+    <li>In den Einstellungen wird nur deine <strong>Personalnummer</strong> gespeichert, nicht das Kennwort.</li>
+    <li>Beim Entfernen (Windows: <em>Deinstallieren …</em>) wird der Tresor-Eintrag gelöscht. Auf dem Mac löschst du ihn selbst in der Schlüsselbundverwaltung.</li>
+    <li><strong>Google (Windows):</strong> Dein Google-Passwort gibst du nur bei Google im Browser ein. Dienstplan bekommt es nie zu sehen.
+        Es erhält nur eine Freigabe, die sich auf den Kalender „Dienstplan“ beschränkt. Du kannst sie jederzeit unter
+        <em>myaccount.google.com → Sicherheit → Drittanbieter-Apps</em> widerrufen.</li>
+  </ul>
+</div>
+
 <ul>
-  <li>Dienstplan läuft <strong>nur auf deinem eigenen Computer</strong>. Es gibt keinen Server, und es werden keine Daten an mich oder Dritte geschickt.</li>
-  <li>Dein BIK-Kennwort liegt verschlüsselt im <strong>Schlüsselbund</strong> (Mac) bzw. in der
-      <strong>Windows-Anmeldeinformationsverwaltung</strong>.</li>
-  <li>Unter Windows kann die App in deinem Google-Konto <strong>nur den eigenen Kalender „Dienstplan“</strong>
-      sehen und ändern, sonst nichts.</li>
+  <li>Dienstplan läuft <strong>nur auf deinem eigenen Computer</strong>. Es gibt keinen Server von mir, und ich bekomme keine Daten.</li>
+  <li>Unter Windows kann die App in deinem Google-Konto <strong>nur den eigenen Kalender „Dienstplan“</strong> sehen und ändern, sonst nichts.</li>
+  <li><strong>Nur wenn du ntfy einrichtest:</strong> Die Änderungsnachrichten mit Datum und Dienst, aber ohne Namen und ohne
+      Personalnummer, laufen über den öffentlichen Dienst <em>ntfy.sh</em>. Deshalb sollte der Name deines Themas geheim sein.</li>
   <li>Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</li>
 </ul>
 
